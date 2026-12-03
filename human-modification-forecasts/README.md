@@ -63,7 +63,7 @@ The data are in a public S3 bucket in `us-west-2`. No AWS account or credentials
 
 | | |
 |---|---|
-| Bucket | `s3://tnc-human-modification` |
+| Bucket | `s3://tnc-human-modification-forecasts` |
 | Region | `us-west-2` |
 | Repository prefix | `hm_probability_forecast` |
 | Format | [Icechunk](https://icechunk.io) repository of [Zarr v3](https://zarr.dev) arrays |
@@ -80,7 +80,7 @@ import icechunk
 import xarray as xr
 
 storage = icechunk.s3_storage(
-    bucket="tnc-human-modification",
+    bucket="tnc-human-modification-forecasts",
     prefix="hm_probability_forecast",
     region="us-west-2",
     anonymous=True,
@@ -102,7 +102,7 @@ px = forecast.hm.sel(latitude=0.05, longitude=37.05, method="nearest").load()
 The objects under `hm_probability_forecast/` are Icechunk's internal storage: repository metadata, `snapshots/`, `manifests/`, `chunks/` and `transactions/`, with content-addressed names. They cannot be used directly; always open the repository with an Icechunk client.
 
 ```bash
-aws s3 ls --no-sign-request s3://tnc-human-modification/hm_probability_forecast/
+aws s3 ls --no-sign-request s3://tnc-human-modification-forecasts/hm_probability_forecast/
 ```
 
 ### Not using Python?
@@ -112,7 +112,7 @@ Single-band GeoTIFFs of summary layers (mean, 2.5th and 97.5th percentiles, and 
 ## Bucket layout
 
 ```
-s3://tnc-human-modification/
+s3://tnc-human-modification-forecasts/
 └── hm_probability_forecast/          Icechunk repository
     │                                 (internal objects; open with icechunk)
     │
